@@ -1,0 +1,10 @@
+[model.deepseek]
+base_url = "https://api.deepseek.com"
+model = "deepseek-chat"
+api_key_env = "DEEPSEEK_API_KEY"
+timeout_seconds = 60
+
+[audit]
+log_prompts = true
+log_raw_responses = false
+redact_secrets = true

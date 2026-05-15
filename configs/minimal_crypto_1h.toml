@@ -1,0 +1,36 @@
+[project]
+name = "minimal_crypto_1h"
+timezone = "UTC"
+
+[source.market_csv]
+root = "/home/chensirou/data"
+read_only = true
+symbols = ["btcusd", "ethusd"]
+timeframes = ["1h", "4h"]
+
+[outputs]
+processed_dir = "data/processed/market_bars"
+features_dir = "data/features/technical"
+catalog_path = "data/catalog/market_catalog.json"
+quality_report_dir = "reports/data_quality"
+state_dir = "data/state"
+audit_dir = "data/audit"
+backtest_report_dir = "reports/backtest"
+
+[features]
+ema_fast = 12
+ema_slow = 26
+macd_signal = 9
+rsi_window = 14
+bb_window = 20
+bb_std = 2.0
+atr_window = 14
+volatility_window = 24
+volume_zscore_window = 48
+breakout_window = 20
+
+[backtest]
+timeframe = "1h"
+symbols = ["BTCUSD", "ETHUSD"]
+fee_bps = 1.0
+initial_cash = 10000.0

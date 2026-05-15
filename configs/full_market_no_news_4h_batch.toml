@@ -1,0 +1,132 @@
+[project]
+name = "full_market_no_news_4h_batch"
+timezone = "UTC"
+news_layer_enabled = false
+
+[source.market_csv]
+root = "/home/chensirou/data"
+read_only = true
+symbols = [
+  "audusd",
+  "btcusd",
+  "ethusd",
+  "eurusd",
+  "gbpusd",
+  "nzdusd",
+  "usdcad",
+  "usdchf",
+  "usdjpy",
+  "xagusd",
+  "xauusd",
+]
+timeframes = ["15min", "30min", "1h", "4h"]
+
+[outputs]
+processed_dir = "data/processed/market_bars"
+features_dir = "data/features/technical"
+aligned_features_dir = "data/features/aligned"
+labels_dir = "data/labels/future_returns"
+portfolio_dir = "data/portfolio"
+execution_dir = "data/execution"
+risk_dir = "data/risk"
+catalog_path = "data/catalog/full_market_no_news_catalog.json"
+quality_report_dir = "reports/data_quality"
+state_dir = "data/state"
+audit_dir = "data/audit"
+backtest_report_dir = "reports/backtest"
+experiment_dir = "reports/experiments"
+
+[features]
+ema_fast = 12
+ema_slow = 26
+macd_signal = 9
+rsi_window = 14
+bb_window = 20
+bb_std = 2.0
+atr_window = 14
+volatility_window = 24
+volume_zscore_window = 48
+breakout_window = 20
+
+[labels]
+horizons = [1, 3, 6, 12, 24]
+threshold_bps = 10.0
+mfe_mae_horizon = 12
+
+[state]
+include_events = false
+primary_timeframe = "4h"
+context_timeframe = "4h"
+
+[execution]
+mode = "research_backtest"
+initial_cash = 10000.0
+fee_bps = 1.0
+slippage_bps = 1.0
+allow_short = false
+order_type = "market_next_bar"
+min_order_notional = 10.0
+min_position_change_fraction = 0.05
+min_holding_bars = 4
+entry_cooldown_bars = 2
+
+[risk]
+max_position_fraction = 0.20
+max_total_exposure_fraction = 1.00
+min_confidence_for_entry = 0.70
+max_atr_pct_for_entry = 0.08
+block_entry_after_gap = true
+block_cross_gap_pnl = true
+require_tradable_after_gap = true
+min_bars_after_gap_for_entry = 1
+
+[backtest]
+timeframe = "4h"
+symbols = [
+  "AUDUSD",
+  "BTCUSD",
+  "ETHUSD",
+  "EURUSD",
+  "GBPUSD",
+  "NZDUSD",
+  "USDCAD",
+  "USDCHF",
+  "USDJPY",
+  "XAGUSD",
+  "XAUUSD",
+]
+fee_bps = 1.0
+initial_cash = 10000.0
+
+[model.deepseek]
+base_url = "https://api.deepseek.com"
+model = "deepseek-v4-pro"
+api_key_env = "DEEPSEEK_API_KEY"
+timeout_seconds = 600
+max_retries = 10
+retry_backoff_seconds = 2.0
+retry_max_backoff_seconds = 60.0
+cache_enabled = false
+cache_dir = "data/cache/deepseek_batch"
+max_live_calls_per_run = 5
+
+[agents]
+active_technical_agent = "deepseek_batch"
+
+[agents.technical]
+mode = "rule_based_v1"
+entry_score_threshold = 0.35
+reduce_score_threshold = -0.20
+minimum_confidence = 0.20
+max_confidence = 0.85
+use_context_timeframe = true
+block_if_data_quality_not_normal = true
+
+[agents.deepseek_technical]
+dry_run = false
+temperature = 0.0
+max_tokens = 9000
+fallback_on_error = false
+
+[agents.deepseek_batch_technical]
+max_tokens = 9000

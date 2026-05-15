@@ -1,0 +1,54 @@
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+*.spec
+
+# Derived research artifacts. Keep source data immutable and external.
+data/raw/
+data/processed/
+data/features/
+data/audit/
+data/state/
+data/cache/
+data/events/
+data/portfolio/
+data/execution/
+data/risk/
+data/labels/
+logs/
+reports/
+
+# Keep catalogs/configs/docs tracked when this becomes a git repo.
+!data/catalog/
+!data/catalog/.gitkeep
+
+# Backtest archives and large generated outputs.
+_archived*/
+*.parquet
+*.jsonl
+*.log
+*.bak.*
+
+# Local Windows live runtime/build artifacts.
+live_runtime/
+live_logs/
+live_mt5_windows/live_runtime/
+live_mt5_windows/live_logs/
+live_mt5_windows/build/
+live_mt5_windows/dist/
+live_mt5_windows/upload/
+live_mt5_windows/上传/
+*.exe

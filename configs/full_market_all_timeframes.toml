@@ -1,0 +1,78 @@
+[project]
+name = "full_market_all_timeframes"
+timezone = "UTC"
+
+[source.market_csv]
+root = "/home/chensirou/data"
+read_only = true
+symbols = [
+  "audusd",
+  "btcusd",
+  "ethusd",
+  "eurusd",
+  "gbpusd",
+  "nzdusd",
+  "usdcad",
+  "usdchf",
+  "usdjpy",
+  "xagusd",
+  "xauusd",
+]
+timeframes = ["15min", "30min", "1h", "4h"]
+
+[outputs]
+processed_dir = "data/processed/market_bars"
+features_dir = "data/features/technical"
+aligned_features_dir = "data/features/aligned"
+catalog_path = "data/catalog/full_market_catalog.json"
+quality_report_dir = "reports/data_quality"
+state_dir = "data/state"
+audit_dir = "data/audit"
+backtest_report_dir = "reports/backtest"
+event_processed_dir = "data/events/processed"
+event_feature_dir = "data/events/features"
+event_aligned_dir = "data/events/aligned"
+event_catalog_path = "data/events/catalog/event_catalog.json"
+
+[features]
+ema_fast = 12
+ema_slow = 26
+macd_signal = 9
+rsi_window = 14
+bb_window = 20
+bb_std = 2.0
+atr_window = 14
+volatility_window = 24
+volume_zscore_window = 48
+breakout_window = 20
+
+[backtest]
+timeframe = "1h"
+symbols = [
+  "AUDUSD",
+  "BTCUSD",
+  "ETHUSD",
+  "EURUSD",
+  "GBPUSD",
+  "NZDUSD",
+  "USDCAD",
+  "USDCHF",
+  "USDJPY",
+  "XAGUSD",
+  "XAUUSD",
+]
+fee_bps = 1.0
+initial_cash = 10000.0
+
+
+[source.events]
+root = "/home/chensirou/data/research_factory/raw"
+read_only = true
+files = [
+  "events.csv",
+  "sentiment.csv",
+  "sentiment_SPY_2018-01-01_2023-12-31.csv",
+  "sentiment_SPY_2024-01-01_2025-12-31.csv",
+  "macro_indicators.csv",
+  "economic_indicators.csv",
+]
